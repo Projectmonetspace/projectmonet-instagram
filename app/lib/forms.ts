@@ -31,6 +31,19 @@ export function normalizePhone(value: unknown) {
   return input.startsWith("+") ? `+${digits}` : digits;
 }
 
+export function updateLeadPhone(
+  current: LeadValues,
+  updates: { phone: string; phoneLocal?: string; phoneCountry?: string; phoneCountryIso?: string; phoneCountryCode?: string },
+): LeadValues {
+  const next = { ...current, ...updates };
+  const phone = normalizePhone(next.phone);
+  // SMS consent applies to the recipient that was shown when the choice was made.
+  if (!phone || phone !== normalizePhone(current.phone) || next.phoneCountryIso !== current.phoneCountryIso) {
+    next.smsConsent = false;
+  }
+  return next;
+}
+
 export function normalizeInstagram(value: unknown) {
   const input = clean(value, limits.instagram);
   if (handlePattern.test(input)) return input.startsWith("@") ? input : `@${input}`;
@@ -147,10 +160,12 @@ export function buildWeb3FormsPayload(kind: FormKind, values: LeadValues, contex
   };
 
   if (kind === "audit") {
+    const phone = normalizePhone(values.phone);
+    const smsOptIn = values.smsConsent === true && values.phoneCountryIso === "US" && Boolean(phone);
     return {
       ...common,
       subject: `Free Instagram Audit — ${clean(values.businessName, limits.businessName)}`,
-      "Phone / WhatsApp": normalizePhone(values.phone),
+      "Phone / WhatsApp": phone,
       "Country": clean(values.phoneCountry, 80),
       "Country calling code": clean(values.phoneCountryCode, 8),
       "Business / Creator": clean(values.businessName, limits.businessName),
@@ -162,10 +177,10 @@ export function buildWeb3FormsPayload(kind: FormKind, values: LeadValues, contex
       "Open to management from $1,000/month": clean(values.managementBudget, limits.short),
       "Additional context": clean(values.message, limits.message) || "Not provided",
       "Privacy consent": "Yes",
-      "SMS opt-in": values.smsConsent === true ? "Yes — optional informational SMS" : "No",
-      "SMS consent wording": values.smsConsent === true ? SMS_CONSENT_TEXT : "Not given",
-      "SMS consent timestamp": values.smsConsent === true ? context.submittedAt : "Not given",
-      "SMS consent mobile number": values.smsConsent === true ? normalizePhone(values.phone) : "Not given",
+      "SMS opt-in": smsOptIn ? "Yes — optional informational SMS" : "No",
+      "SMS consent wording": smsOptIn ? SMS_CONSENT_TEXT : "Not given",
+      "SMS consent timestamp": smsOptIn ? context.submittedAt : "Not given",
+      "SMS consent mobile number": smsOptIn ? phone : "Not given",
     };
   }
 
