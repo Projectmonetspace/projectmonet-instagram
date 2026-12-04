@@ -35,7 +35,7 @@ export function updateLeadPhone(
   current: LeadValues,
   updates: { phone: string; phoneLocal?: string; phoneCountry?: string; phoneCountryIso?: string; phoneCountryCode?: string },
 ): LeadValues {
-  const next = { ...current, ...updates };
+  const next: LeadValues = { ...current, ...updates };
   const phone = normalizePhone(next.phone);
   // SMS consent applies to the recipient that was shown when the choice was made.
   if (!phone || phone !== normalizePhone(current.phone) || next.phoneCountryIso !== current.phoneCountryIso) {
