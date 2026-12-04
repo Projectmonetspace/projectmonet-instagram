@@ -16,13 +16,9 @@ const services = [
 ];
 
 const faq = [
-  ["Who is Project Monet not a fit for?", "We are not a fit for purchased followers, management across every social network, or a fixed sales guarantee. The work also needs agreed inputs, one accountable approver and a real business goal. If you only need scheduling or isolated edits, narrower support may be a better fit."],
-  ["How much does Instagram management cost?", "Project Monet Standard Management starts at $1,000 per month. The final price depends on the strategy, content, production, and management required."],
-  ["How much does Viral Mandate cost?", "Viral Mandate starts at $2,500 per month and uses a six-month contract. It is available only to qualified accounts."],
-  ["What happens if Viral Mandate does not deliver the agreed result?", "The qualifying Instagram performance result is defined for the eligible account in the signed engagement. If it is not delivered and eligibility remains intact through the completed six-month engagement, the client is eligible for a 50% refund of collected Viral Mandate management fees under the signed terms."],
-  ["Does Standard Management guarantee virality?", "No. Standard Management is professional Instagram management without a virality guarantee."],
-  ["Do I lose all control with Viral Mandate?", "No. You approve brand, factual, legal, safety, and off-limit boundaries first. Inside those agreed boundaries, Project Monet makes the final creative decisions."],
-  ["Do you manage TikTok, Facebook, LinkedIn, or YouTube?", "Not currently. Project Monet specialises in Instagram."],
+  ["Who is Project Monet not a fit for?", "We are not a fit for purchased followers, management across every social network, or a fixed sales guarantee. We work best with a real offer, agreed inputs and one accountable approver."],
+  ["What happens if Viral Mandate does not deliver the agreed result?", "If the qualifying Instagram performance result is not delivered and eligibility remains intact through the completed six-month engagement, the client is eligible for a 50% refund of collected Viral Mandate management fees under the signed terms."],
+  ["Do I lose all creative control with Viral Mandate?", "No. You approve brand, factual, legal, safety and off-limit boundaries first. Project Monet makes final creative decisions within those boundaries."],
   ["Do I need a large following?", "No. The quality of the audience and what people do after seeing the content matter more than follower count alone."],
 ] as const;
 
@@ -49,7 +45,7 @@ const serviceSchema = {
 export default function Home() {
   return (
     <>
-      <main>
+      <main className="homepage">
         <Hero />
 
         <section id="results" className="proof-section dark-section" aria-labelledby="proof-title">
@@ -68,33 +64,45 @@ export default function Home() {
 
         <ClientResults />
 
-        <section className="problem-section warm-section">
-          <div className="page-shell statement-grid">
-            <p className="eyebrow">The problem</p>
-            <div><h2>Posting more is not always the answer.</h2><p>A business can post every week and still get the wrong viewers, few profile visits, weak follower growth, and no clear path from a Reel to an enquiry.</p><p>The problem is often not the amount of content.</p><strong>It is the system behind the content.</strong></div>
+        <section id="offers" className="offers-section warm-section" aria-labelledby="offers-title">
+          <div className="page-shell">
+            <div className="section-heading split">
+              <div><p className="eyebrow">Two ways to work together</p><h2 id="offers-title">Plans &amp; pricing</h2></div>
+              <p>Starting prices in USD. Final scope is agreed before you commit.</p>
+            </div>
+            <div className="offer-grid">
+              <article className="offer-card standard-offer">
+                <p className="offer-label">Standard Management</p>
+                <h3>From <strong>$1,000</strong><span>/month</span></h3>
+                <p>Hands-off Instagram management with client approvals.</p>
+                <ul><li>Strategy and profile improvements</li><li>Content creation and publishing</li><li>Reporting and ongoing improvements</li></ul>
+                <p className="offer-clarification">No virality guarantee.</p>
+                <LeadFormTrigger kind="meeting" location="standard_offer" className="button button-ink">Check meeting fit</LeadFormTrigger>
+              </article>
+              <article className="offer-card viral-offer">
+                <div className="offer-topline"><p className="offer-label">Viral Mandate</p><span>Qualification required</span></div>
+                <h3>From <strong>$2,500</strong><span>/month</span></h3>
+                <p className="contract-line">Six-month contract.</p>
+                <ul>
+                  <li>An Instagram performance target agreed for your account</li>
+                  <li>Creative control within boundaries you approve</li>
+                  <li><strong className="refund-highlight">50% refund</strong> of collected management fees if the agreed result is missed and eligibility remains intact through the completed engagement, under the signed terms</li>
+                </ul>
+                <Link href="/viral-mandate" className="homepage-offer-link">Read the full offer and terms</Link>
+                <LeadFormTrigger kind="viral" location="viral_offer" className="button button-light">See if you qualify</LeadFormTrigger>
+              </article>
+            </div>
           </div>
         </section>
 
         <section id="method" className="method-section orange-section" aria-labelledby="method-title">
           <div className="page-shell">
-            <div className="section-heading"><p className="eyebrow">How we work</p><h2 id="method-title">The Funnel-First Growth System</h2><p>Build the machine before pouring traffic into it.</p></div>
-            <div className="question-grid">
-              <article><span>01</span><h3>Who should find you?</h3><p>We define the people your account should attract.</p></article>
-              <article><span>02</span><h3>Why should they follow you?</h3><p>We make the page clear, useful, and easy to remember.</p></article>
-              <article><span>03</span><h3>What should you post?</h3><p>We choose content that brings the right people in.</p></article>
-              <article><span>04</span><h3>What happens after they visit?</h3><p>We improve the profile, proof, links, and next action.</p></article>
+            <div className="section-heading"><p className="eyebrow">How we work · Funnel-First Growth System</p><h2 id="method-title">From the right audience to the right action.</h2><p>For founders and businesses with a real offer and a reason to grow on Instagram.</p></div>
+            <div className="question-grid homepage-method-grid">
+              <article><span>01</span><h3>Find the gaps</h3><p>Review your audience, profile, and where interested visitors drop off.</p></article>
+              <article><span>02</span><h3>Build and publish</h3><p>Create Reels and content that fit the audience and give people a reason to act.</p></article>
+              <article><span>03</span><h3>Measure and improve</h3><p>Track relevant reach, profile visits, and actions such as DMs or leads. Improve what happens next.</p></article>
             </div>
-            <div className="method-close"><p>Then we publish, measure, and improve.</p><blockquote>Growth is not only knowing what to post. It is also knowing what not to post.</blockquote></div>
-          </div>
-        </section>
-
-        <section id="offers" className="offers-section warm-section" aria-labelledby="offers-title">
-          <div className="page-shell"><div className="section-heading split"><div><p className="eyebrow">Two ways to work with us</p><h2 id="offers-title">Choose collaboration or performance-led control.</h2></div><p>Project Monet is for founders and businesses with a real offer that want Instagram attention to build recognition, trust, demand, DMs, leads, or another useful business action. We review the account before recommending a path.</p></div>
-            <div className="offer-grid">
-              <article className="offer-card standard-offer"><p className="offer-label">Standard Management</p><h3>From <strong>$1,000</strong><span>/month</span></h3><p>For businesses that want Project Monet to manage and improve their Instagram.</p><ul><li>Strategy and profile work</li><li>Content and publishing</li><li>Reporting and ongoing optimization</li><li>Structured client approval rights</li></ul><p className="offer-clarification">No virality guarantee.</p><LeadFormTrigger kind="audit" location="standard_offer" className="button button-ink">Get a Free Instagram Audit</LeadFormTrigger></article>
-              <article className="offer-card viral-offer"><div className="offer-topline"><p className="offer-label">Viral Mandate</p><span>Qualification required</span></div><h3>From <strong>$2,500</strong><span>/month</span></h3><p className="contract-line">Six-month contract.</p><blockquote>More performance risk = more creative control.</blockquote><p>For eligible accounts, Project Monet works to deliver the agreed qualifying Instagram performance result within the six-month engagement.</p><p>If it is not delivered and eligibility remains intact through the completed engagement, the client is eligible for a <strong className="refund-highlight">50% refund</strong> of collected Viral Mandate management fees under the signed terms.</p><p className="offer-fineprint">You approve brand, factual, legal, safety, and off-limit boundaries first. Inside them, Project Monet makes the final creative decisions. The target is agreed in writing for the specific account.</p><LeadFormTrigger kind="viral" location="viral_offer" className="button button-light">See if You Qualify</LeadFormTrigger></article>
-            </div>
-            <p className="offer-more-link">Considering a conversation? <Link className="text-link" href="/book-instagram-meeting">See who can book an Instagram management meeting <ArrowRight aria-hidden="true" /></Link></p>
           </div>
         </section>
 
@@ -109,18 +117,6 @@ export default function Home() {
           { href: "/instagram-marketing-for-b2b-saas", label: "B2B SaaS & AI SaaS", copy: "Grow the company account, founder account, or both." },
         ]} />
 
-        <section className="measurement-section dark-section" aria-labelledby="measurement-title">
-          <div className="page-shell"><p className="eyebrow">Measure what matters</p><h2 id="measurement-title">A viral Reel is useful only if something happens after the view.</h2><div className="measurement-path" aria-label="Measurement path">{["Reach", "Profile visits", "Follows", "Engagement", "DMs", "Leads", "Business actions"].map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></div>)}</div><p className="measurement-note">A Reel with fewer views can be more valuable if the right people see it. For us, Instagram growth means relevant reach and a clearer path to trust and action. We do not sell followers or promise sales from a view count.</p></div>
-        </section>
-
-        <section className="why-section orange-section" aria-labelledby="why-title">
-          <div className="page-shell"><div className="section-heading"><p className="eyebrow">Why Project Monet</p><h2 id="why-title">We do not treat Instagram like a posting calendar.</h2></div><div className="why-grid"><article><span>01</span><h3>Creator experience</h3><p>We learned what makes people stop, watch, share, follow, and remember through real publishing.</p></article><article><span>02</span><h3>Instagram focus</h3><p>We specialise in one platform instead of pretending to be experts everywhere.</p></article><article><span>03</span><h3>Business-first measurement</h3><p>We care about what happens after the view.</p></article></div></div>
-        </section>
-
-        <section className="audit-section warm-section" aria-labelledby="audit-title">
-          <div className="page-shell audit-grid"><div><p className="eyebrow">Free Instagram Audit</p><h2 id="audit-title">Not sure what is holding your Instagram back?</h2><h3>Start with a Free Social Presence Audit.</h3></div><div><p>We review the account before asking you to buy anything.</p><ul><li>Positioning</li><li>Profile</li><li>Recent content</li><li>Obvious growth problems</li><li>Conversion gaps</li><li>Clearest opportunities</li></ul><p>Then we tell you what we think you should do next.</p><LeadFormTrigger kind="audit" location="audit_section" className="button button-orange">Get My Free Instagram Audit</LeadFormTrigger></div></div>
-        </section>
-
         <section id="faq" className="faq-section dark-section" aria-labelledby="faq-title">
           <div className="page-shell"><div className="section-heading split"><div><p className="eyebrow">Questions, answered</p><h2 id="faq-title">Before you choose a path.</h2></div><p>Clear terms. No blanket promises.</p></div><div className="faq-list">{faq.map(([question, answer], index) => <details key={question}><summary><span>{String(index + 1).padStart(2, "0")}</span>{question}<i aria-hidden="true">+</i></summary><p>{answer}</p></details>)}</div></div>
         </section>
@@ -131,7 +127,7 @@ export default function Home() {
           { href: "/resources/how-to-choose-an-instagram-agency", label: "What should you ask?", copy: "Check proof, production inputs, approvals and reporting." },
         ]} />
 
-        <section className="final-cta orange-section"><div className="page-shell"><p className="eyebrow">One clear next step</p><h2>Your Instagram should have a job.</h2><p className="final-kicker">Not just a feed.</p><p>We can show you what is working, what is weak, and what we would fix first.</p><div className="hero-actions"><LeadFormTrigger kind="audit" location="final_cta" className="button button-ink">Get a Free Instagram Audit</LeadFormTrigger><LeadFormTrigger kind="viral" location="final_cta" className="button button-orange-outline">See if You Qualify for Viral Mandate</LeadFormTrigger></div></div></section>
+        <section className="final-cta orange-section"><div className="page-shell"><p className="eyebrow">One clear next step</p><h2>Ready to talk about your Instagram?</h2><p>Tell us what you’re building. We’ll check whether ongoing management is a fit.</p><div className="hero-actions"><LeadFormTrigger kind="meeting" location="final_cta" className="button button-ink">Check meeting fit</LeadFormTrigger></div></div></section>
       </main>
 
       <SiteFooter />

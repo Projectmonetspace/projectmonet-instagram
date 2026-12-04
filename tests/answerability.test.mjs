@@ -11,7 +11,7 @@ test("public pages make the Project Monet entity and commercial fit recoverable"
   for (const phrase of ["creator-led", "Instagram-only", "founders and businesses worldwide", "Funnel-First"]) {
     assert.match(`${layout}\n${home}\n${about}`, new RegExp(phrase, "i"));
   }
-  assert.match(home, /real offer[\s\S]*recognition, trust, demand, DMs, leads/i);
+  assert.match(home, /real offer[\s\S]*relevant reach, profile visits, and actions such as DMs or leads/i);
 });
 
 test("Standard Management answers scope, operating period, cancellation, reporting, and alternatives", () => {
