@@ -15,14 +15,14 @@ export default function Hero() {
           <div className="hero-copy">
             <p className="hero-eyebrow">Creator-Led Instagram Marketing Agency</p>
             <h1 id="hero-title">Build an Instagram presence people remember — and act on.</h1>
-            <p className="hero-subhead">Project Monet plans, creates, and manages Instagram for founders and businesses.</p>
-            <p className="hero-detail">We build the profile, content, and system that turns attention into growth, trust, DMs, leads, and demand. Remote. Working with founders and businesses worldwide.</p>
+            <p className="hero-subhead">We manage Instagram for founders and businesses: strategy, content, publishing, and reporting.</p>
+            <p className="hero-detail hero-starting-price">Instagram management <a href="#offers">from <strong>$1,000/month</strong></a>.</p>
             <div className="hero-actions">
-              <LeadFormTrigger kind="audit" location="hero" className="button button-light">Get a Free Instagram Audit</LeadFormTrigger>
-              <LeadFormTrigger kind="meeting" location="hero" className="button button-outline">Book Meeting</LeadFormTrigger>
+              <LeadFormTrigger kind="meeting" location="hero" className="button button-light">Check meeting fit</LeadFormTrigger>
+              <LeadFormTrigger kind="audit" location="hero" className="button button-outline">Get a free audit</LeadFormTrigger>
               <a className="button button-outline" href="#results">See Results</a>
             </div>
-            <p className="trust-line">Instagram only. Creator-led. Strategy before posting.</p>
+            <p className="trust-line">Instagram only. Creator-led. Working with clients worldwide.</p>
           </div>
           <aside className="hero-proof" aria-label="Founder and creator track record">
             <p className="hero-proof-label">Founder / Creator Track Record</p>
