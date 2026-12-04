@@ -9,6 +9,7 @@ import {
   SMS_CONSENT_TEXT,
   limits,
   getMeetingRoute,
+  updateLeadPhone,
   validateField,
   validateSubmission,
   WEB3FORMS_ENDPOINT,
@@ -206,8 +207,7 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
 
   function updatePhoneCountry(selection: string) {
     const country = phoneCountries.find(({ iso, dial }) => `${iso}:${dial}` === selection);
-    setValues((current) => ({
-      ...current,
+    setValues((current) => updateLeadPhone(current, {
       phoneCountry: country?.name ?? "",
       phoneCountryIso: country?.iso ?? "",
       phoneCountryCode: country?.dial ?? "",
@@ -217,12 +217,15 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
   }
 
   function updatePhoneLocal(value: string) {
-    const dial = String(values.phoneCountryCode ?? "");
-    const digits = value.replace(/\D/g, "");
-    const local = value.trim().startsWith("+") && digits.startsWith(dial.replace(/\D/g, ""))
-      ? digits.slice(dial.replace(/\D/g, "").length)
-      : value;
-    setValues((current) => ({ ...current, phoneLocal: local, phone: dial ? `${dial}${local.replace(/\D/g, "")}` : "" }));
+    setValues((current) => {
+      const dial = String(current.phoneCountryCode ?? "");
+      const digits = value.replace(/\D/g, "");
+      const dialDigits = dial.replace(/\D/g, "");
+      const local = value.trim().startsWith("+") && digits.startsWith(dialDigits)
+        ? digits.slice(dialDigits.length)
+        : value;
+      return updateLeadPhone(current, { phoneLocal: local, phone: dial ? `${dial}${local.replace(/\D/g, "")}` : "" });
+    });
     setError("");
   }
 

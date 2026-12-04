@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildWeb3FormsPayload, getLeadRoute, getMeetingRoute, normalizeInstagram, normalizePhone, validateSubmission, WEB3FORMS_ACCESS_KEY } from "../app/lib/forms.ts";
+import { buildWeb3FormsPayload, getLeadRoute, getMeetingRoute, normalizeInstagram, normalizePhone, updateLeadPhone, validateSubmission, WEB3FORMS_ACCESS_KEY } from "../app/lib/forms.ts";
 import { parseFirstTouchAttribution } from "../app/lib/attribution.ts";
 
 const audit = {
@@ -129,4 +129,42 @@ test("optional US audit SMS consent stays separate from enquiry consent and reco
   assert.equal(yes["SMS consent timestamp"], context.submittedAt);
   assert.match(yes["SMS consent wording"], /STOP.*HELP.*projectmonet\.com\/privacy/);
   assert.ok(validateSubmission("audit", { ...audit, smsConsent: true }).smsConsent);
+});
+
+const consentContext = { sourcePage: "https://www.projectmonet.com/instagram-audit", submittedAt: "2026-12-04T12:00:00.000Z" };
+const agreedAudit = {
+  ...audit, phone: "+12025550101", phoneLocal: "2025550101",
+  phoneCountry: "United States", phoneCountryIso: "US", phoneCountryCode: "+1", smsConsent: true,
+};
+
+test("editing the audit phone to a different US number requires a fresh SMS opt-in", () => {
+  const edited = updateLeadPhone(agreedAudit, { phone: "+12025550102", phoneLocal: "2025550102" });
+  assert.equal(edited.smsConsent, false);
+  assert.equal(edited.consent, true);
+  assert.deepEqual(validateSubmission("audit", edited), {});
+  const without = buildWeb3FormsPayload("audit", edited, consentContext);
+  assert.equal(without["Phone / WhatsApp"], "+12025550102");
+  assert.equal(without["SMS opt-in"], "No");
+  for (const key of ["mobile number", "wording", "timestamp"]) assert.equal(without[`SMS consent ${key}`], "Not given");
+  const withFresh = buildWeb3FormsPayload("audit", { ...edited, smsConsent: true }, consentContext);
+  assert.equal(withFresh["SMS opt-in"], "Yes — optional informational SMS");
+  assert.equal(withFresh["SMS consent mobile number"], "+12025550102");
+});
+
+test("switching the audit country clears SMS consent, even with the same calling code and number", () => {
+  const edited = updateLeadPhone(agreedAudit, { phone: "+12025550101", phoneCountry: "Canada", phoneCountryIso: "CA", phoneCountryCode: "+1" });
+  assert.equal(edited.smsConsent, false);
+  assert.deepEqual(validateSubmission("audit", edited), {});
+  const payload = buildWeb3FormsPayload("audit", edited, consentContext);
+  assert.equal(payload.Country, "Canada");
+  assert.equal(payload["SMS opt-in"], "No");
+  assert.equal(buildWeb3FormsPayload("audit", { ...edited, smsConsent: true }, consentContext)["SMS opt-in"], "No");
+});
+
+test("format-only phone edits retain consent; reverting an actual number edit does not restore it", () => {
+  const formatted = updateLeadPhone(agreedAudit, { phone: "+1 (202) 555-0101", phoneLocal: "(202) 555-0101" });
+  assert.equal(formatted.smsConsent, true);
+  const changed = updateLeadPhone(formatted, { phone: "+12025550102" });
+  assert.equal(updateLeadPhone(changed, { phone: "+12025550101" }).smsConsent, false);
+  assert.equal(updateLeadPhone(agreedAudit, { phone: "" }).smsConsent, false);
 });
