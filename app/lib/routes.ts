@@ -79,7 +79,7 @@ export const indexableRoutes = [
   },
   {
     path: "/resources",
-    lastModified: "2026-10-07",
+    lastModified: "2026-12-05",
     changeFrequency: "weekly" as const,
     priority: 0.8,
   },
