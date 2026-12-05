@@ -37,10 +37,15 @@ export function ReelCard({ reel, duplicate = false }: { reel: ReelCardData; dupl
 
 export default function ReelRail() {
   return (
-    <div className="reel-viewport" aria-label="Verified founder and team Instagram Reel results">
-      <div className="reel-track">
-        {reelProof.map((reel) => <ReelCard key={reel.shortcode} reel={reel} />)}
-        {reelProof.map((reel) => <ReelCard key={`${reel.shortcode}-duplicate`} reel={reel} duplicate />)}
+    <div className="creator-reel-rail">
+      <div className="creator-reel-controls page-shell">
+        <details className="creator-motion-control"><summary aria-controls="creator-reel-track"><span className="creator-motion-pause">Pause creator Reel motion</span><span className="creator-motion-resume">Resume creator Reel motion</span></summary></details>
+      </div>
+      <div className="reel-viewport" role="region" aria-label="Verified founder and team Instagram Reel results">
+        <div id="creator-reel-track" className="reel-track">
+          {reelProof.map((reel) => <ReelCard key={reel.shortcode} reel={reel} />)}
+          {reelProof.map((reel) => <ReelCard key={`${reel.shortcode}-duplicate`} reel={reel} duplicate />)}
+        </div>
       </div>
     </div>
   );

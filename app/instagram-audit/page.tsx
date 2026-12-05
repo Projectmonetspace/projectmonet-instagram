@@ -26,7 +26,7 @@ const faqs: Array<[string, string]> = [
   ["What will I receive?", "We will send the clearest account problems and opportunities we see, with a practical recommendation for what to do next."],
   ["Does the audit include a complete content strategy?", "No. The free audit is a diagnosis. A full strategy, production plan, scripts, and implementation belong inside a paid engagement."],
   ["Do I have to buy Instagram management?", "No. We review the account before asking you to buy anything. If there is a fit, we may explain the relevant paid option."],
-  ["How long is the form?", "The Audit wizard asks 12 short questions, one at a time, so we have enough context to review the right account."],
+  ["How long is the form?", "The form asks short questions one at a time so we can review the right account. If you select a US phone number, it also offers optional text updates."],
 ];
 
 export default function Page() {
@@ -63,7 +63,7 @@ export default function Page() {
           <div className="page-shell"><p className="eyebrow">What happens next</p><h2>Three simple steps.</h2><div className="process-list"><article><span>01</span><div><h3>Answer one question at a time</h3><p>Tell us who you are, which account to review, what the business does, and what you want Instagram to do.</p></div></article><article><span>02</span><div><h3>We review the account</h3><p>A human reviews the visible page and the context you submitted. This is not an automated score tool.</p></div></article><article><span>03</span><div><h3>You receive our clearest view</h3><p>We share the most useful next opportunities. If ongoing management fits, we can explain the relevant scope.</p></div></article></div></div>
         </section>
 
-        <section className="audit-inline-cta dark-section"><div className="page-shell"><p className="eyebrow">Ready when you are</p><h2>Start the Free Instagram Audit.</h2><p>The form has 12 short steps. It stays on this page.</p><LeadFormTrigger kind="audit" location="audit_page_mid" className="button button-orange">Get My Free Instagram Audit <ArrowRight aria-hidden="true" /></LeadFormTrigger></div></section>
+        <section className="audit-inline-cta dark-section"><div className="page-shell"><p className="eyebrow">Ready when you are</p><h2>Start the Free Instagram Audit.</h2><p>Answer a few short questions without leaving this page.</p><LeadFormTrigger kind="audit" location="audit_page_mid" className="button button-orange">Get My Free Instagram Audit <ArrowRight aria-hidden="true" /></LeadFormTrigger></div></section>
 
         <section className="faq-section warm-section"><div className="page-shell"><div className="section-heading"><p className="eyebrow">Audit FAQ</p><h2>Before you submit.</h2></div><div className="faq-list">{faqs.map(([question, answer], index) => <details key={question}><summary><span>{String(index + 1).padStart(2, "0")}</span>{question}<i aria-hidden="true">+</i></summary><p>{answer}</p></details>)}</div></div></section>
 

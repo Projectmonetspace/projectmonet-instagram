@@ -7,6 +7,7 @@ import SiteHeader from "./site-header";
 import SafeEmailLink from "./safe-email-link";
 import CookiePreferencesButton from "./cookie-preferences-button";
 import { absoluteUrl } from "@/app/lib/site";
+import { pageHeroAnalyticsLocation } from "@/app/lib/analytics";
 
 export type Crumb = { label: string; href: string };
 
@@ -37,7 +38,7 @@ export function PageHero({ eyebrow, title, intro, path, currentLabel, primaryKin
         <h1>{title}</h1>
         <p className="page-hero-intro">{intro}</p>
         {(showPrimary || children) && <div className="hero-actions">
-          {showPrimary && <LeadFormTrigger kind={primaryKind} location={`page_hero_${path.slice(1)}`} className="button button-orange">{primaryLabel}</LeadFormTrigger>}
+          {showPrimary && <LeadFormTrigger kind={primaryKind} location={pageHeroAnalyticsLocation(path)} className="button button-orange">{primaryLabel}</LeadFormTrigger>}
           {children}
         </div>}
       </div>

@@ -109,7 +109,7 @@ export function LeadFormTrigger({ kind, location, className, children }: { kind:
   return <button type="button" className={className} onClick={(event) => openForm(kind, event.currentTarget, location)}>{children}</button>;
 }
 
-const focusableSelector = "button:not([disabled]), input:not([disabled]):not([type='hidden']), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+const focusableSelector = "a[href], button, input:not([type='hidden']), select, textarea, [tabindex]";
 
 export default function LeadFormProvider({ children }: { children: ReactNode }) {
   const [kind, setKind] = useState<FormKind | null>(null);
@@ -120,7 +120,7 @@ export default function LeadFormProvider({ children }: { children: ReactNode }) 
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   function openForm(nextKind: FormKind, trigger?: HTMLElement | null, location = "unknown") {
-    returnFocusRef.current = trigger ?? (document.activeElement as HTMLElement | null);
+    if (!kind) returnFocusRef.current = trigger ?? (document.activeElement as HTMLElement | null);
     setSession((value) => value + 1);
     setKind(nextKind);
     trackEvent(nextKind === "audit" ? "audit_request_click" : nextKind === "viral" ? "viral_mandate_qualification_click" : "meeting_qualification_click", { location });
@@ -139,11 +139,14 @@ export default function LeadFormProvider({ children }: { children: ReactNode }) 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") { event.preventDefault(); closeForm(); return; }
       if (event.key !== "Tab" || !panelRef.current) return;
-      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>(focusableSelector));
+      const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>(focusableSelector))
+        .filter((element) => element.tabIndex >= 0 && !element.matches(":disabled") &&
+          !element.closest("[inert]") && element.getClientRects().length > 0 &&
+          getComputedStyle(element).visibility === "visible");
       if (!focusable.length) { event.preventDefault(); panelRef.current.focus(); return; }
       const [first] = focusable;
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === panelRef.current)) { event.preventDefault(); last.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
     document.addEventListener("keydown", onKeyDown);
@@ -185,6 +188,9 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
   const [status, setStatus] = useState<"editing" | "submitting" | "success">("editing");
   const [submitError, setSubmitError] = useState("");
   const inputRef = useRef<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const choiceRef = useRef<HTMLLegendElement>(null);
+  const startRef = useRef<HTMLButtonElement>(null);
 
   const steps = useMemo(() => {
     if (kind === "audit") return values.phoneCountryIso === "US" ? auditSteps : auditSteps.filter((item) => item.id !== "smsConsent");
@@ -197,8 +203,18 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
   const step = steps[index];
 
   useEffect(() => {
-    if (started && status === "editing") requestAnimationFrame(() => inputRef.current?.focus());
+    if (status === "success") {
+      titleRef.current?.focus();
+    } else if (started && status === "editing") {
+      (inputRef.current ?? choiceRef.current)?.focus();
+    }
   }, [index, started, status]);
+
+  function back() {
+    if (index > 0) { setIndex((value) => value - 1); return; }
+    setStarted(false);
+    requestAnimationFrame(() => startRef.current?.focus());
+  }
 
   function update(value: string | boolean) {
     setValues((current) => ({ ...current, [step.id]: value }));
@@ -286,7 +302,7 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
         <div className="wizard-success" role="status" aria-live="polite">
           <span className="success-mark" aria-hidden="true"><Check /></span>
           <p className="eyebrow">{content.eyebrow}</p>
-          <h2 id="lead-modal-title">{content.title}</h2>
+          <h2 ref={titleRef} tabIndex={-1} id="lead-modal-title">{content.title}</h2>
           <p>{content.body}</p>
           {route === "qualified" ? (
             <a className="button button-orange" href="https://cal.com/projectmonet/30min" target="_blank" rel="noopener noreferrer">Book a 30-minute meeting <ArrowRight aria-hidden="true" /></a>
@@ -302,7 +318,7 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
       <div className="wizard-success" role="status" aria-live="polite">
         <span className="success-mark" aria-hidden="true"><Check /></span>
         <p className="eyebrow">Received</p>
-        <h2 id="lead-modal-title">{kind === "audit" ? "Your audit request is in." : "Your Viral Mandate application is in."}</h2>
+        <h2 ref={titleRef} tabIndex={-1} id="lead-modal-title">{kind === "audit" ? "Your audit request is in." : "Your Viral Mandate application is in."}</h2>
         <p>{kind === "audit" ? "We will review your Instagram presence and send the clearest opportunities we see." : "We will review your account and answers. If Viral Mandate is not the right fit, Standard Management may still be."}</p>
         <button className="button button-orange" type="button" onClick={onClose}>Close</button>
       </div>
@@ -315,7 +331,7 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
         <p className="eyebrow">{kind === "audit" ? "Free Instagram Audit" : kind === "viral" ? "Qualification required" : "Book a conversation"}</p>
         <h2 id="lead-modal-title">{kind === "audit" ? "Free Instagram Audit" : kind === "viral" ? "See if Viral Mandate fits your account." : "Book a conversation with Project Monet."}</h2>
         <p>{kind === "audit" ? "Answer a few questions so we can understand the account before we review it." : kind === "viral" ? "Viral Mandate is a six-month performance-led engagement. It starts at $2,500/month and requires more creative freedom than Standard Management." : "Tell us a little about your project first. If ongoing Instagram work looks like a fit, you can choose a 30-minute meeting. Standard Management starts at $1,000/month; Viral Mandate starts at $2,500/month and has separate qualification requirements."}</p>
-        <button className="button button-orange" type="button" onClick={() => setStarted(true)}>{kind === "meeting" ? "Check meeting fit" : "Start"} <ArrowRight aria-hidden="true" /></button>
+        <button ref={startRef} className="button button-orange" type="button" onClick={() => setStarted(true)}>{kind === "meeting" ? "Check meeting fit" : "Start"} <ArrowRight aria-hidden="true" /></button>
       </div>
     );
   }
@@ -328,7 +344,7 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
         <p className="step-count">Step {index + 1} of {steps.length}</p>
         {step.type === "choice" ? (
           <fieldset>
-            <legend id="lead-modal-title">{step.question}</legend>
+            <legend ref={choiceRef} tabIndex={-1} id="lead-modal-title">{step.question}</legend>
             {step.help && <p className="step-help">{step.help}</p>}
             <div className="choice-grid">
               {step.options?.map((option) => (
@@ -408,7 +424,7 @@ function FormWizard({ kind, onClose }: { kind: FormKind; onClose: () => void }) 
         <div id="step-error" className="wizard-message" aria-live="polite">{error || submitError}</div>
       </div>
       <div className="wizard-controls">
-        <button className="wizard-back" type="button" onClick={() => index === 0 ? setStarted(false) : setIndex((value) => value - 1)}><ArrowLeft aria-hidden="true" /> Back</button>
+        <button className="wizard-back" type="button" onClick={back}><ArrowLeft aria-hidden="true" /> Back</button>
         <button className="button button-orange" type="button" disabled={status === "submitting"} onClick={() => void next()}>{status === "submitting" ? "Sending…" : index === steps.length - 1 ? "Submit" : "Next"}<ArrowRight aria-hidden="true" /></button>
       </div>
     </div>
