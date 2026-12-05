@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { safeAnalyticsEvent } from "../app/lib/analytics.ts";
+import { isArgumentsObject } from "node:util/types";
+import { createGoogleTag, safeAnalyticsEvent } from "../app/lib/analytics.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -13,6 +14,18 @@ test("loads the approved GA4 stream only after explicit consent", () => {
   assert.match(component, /googletagmanager\.com\/gtag\/js/);
   assert.match(component, /Accept analytics/);
   assert.match(component, /Decline/);
+});
+
+test("queues Google tag commands as real Arguments objects", () => {
+  const dataLayer = [];
+  const gtag = createGoogleTag(dataLayer);
+  gtag("config", "G-EXAMPLE", { send_page_view: false });
+  gtag("event", "page_view");
+  assert.equal(dataLayer.length, 2);
+  assert.ok(dataLayer.every(isArgumentsObject));
+  assert.deepEqual(Array.from(dataLayer[0]), ["config", "G-EXAMPLE", { send_page_view: false }]);
+  assert.deepEqual(Array.from(dataLayer[1]), ["event", "page_view"]);
+  assert.match(read("app/components/google-analytics.tsx"), /window\.gtag = window\.gtag \?\? createGoogleTag\(window\.dataLayer\)/);
 });
 
 test("exposes the non-modal consent banner without an incompatible dialog role", () => {

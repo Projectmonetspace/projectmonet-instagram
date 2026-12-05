@@ -4,7 +4,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ANALYTICS_CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID, safeAnalyticsEvent } from "@/app/lib/analytics";
+import { ANALYTICS_CONSENT_STORAGE_KEY, GA_MEASUREMENT_ID, createGoogleTag, safeAnalyticsEvent } from "@/app/lib/analytics";
 
 type Consent = "accepted" | "declined" | null;
 type Gtag = (...args: unknown[]) => void;
@@ -27,7 +27,7 @@ function storedConsent(): Consent {
 
 function prepareGoogleAnalytics() {
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = window.gtag ?? ((...args: unknown[]) => window.dataLayer?.push(args));
+  window.gtag = window.gtag ?? createGoogleTag(window.dataLayer);
   window.gtag("js", new Date());
   window.gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
   window.gtag("consent", "update", { analytics_storage: "granted" });

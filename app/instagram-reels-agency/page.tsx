@@ -3,16 +3,17 @@ import { pageMetadata } from "@/app/lib/site";
 
 const path = "/instagram-reels-agency";
 export const metadata = pageMetadata({
-  title: "Instagram Reels Agency | Project Monet",
-  description: "Instagram Reels strategy and production for businesses and founders: ideas, hooks, scripts, editing, testing, and iteration tied to business goals.",
+  title: "Instagram Reels Production Agency | Project Monet",
+  description: "Instagram Reels production for businesses and founders. Get strategy, hooks, scripts, editing and testing, and see the data behind a real client launch.",
   path,
 });
 
 const data: ServicePageData = {
   path,
   eyebrow: "Instagram Reels Agency",
-  h1: "Reels built to earn the next action, not only the view.",
-  intro: "Project Monet develops Instagram Reels from idea to iteration. Every Reel begins with who should watch and what should happen after they do.",
+  h1: "Instagram Reels production for businesses",
+  intro: "Project Monet plans, scripts, edits and tests Instagram Reels for founders and businesses. We start with who should watch and what you want them to do next.",
+  heroProof: { href: "/results/rune-gibril/first-reel", label: "Rune Gibril case study: 334,944 organic views in 24 hours" },
   answerTitle: "A production system for short-form video.",
   problemTitle: "Find the weak point before making more Reels.",
   featureTitle: "From the first line to the next test.",
@@ -54,7 +55,6 @@ const data: ServicePageData = {
     ["Why are views alone not enough?", "A Reel can reach many irrelevant viewers and still produce few profile visits, follows, DMs, or business actions. Audience quality and the account path matter."],
   ],
   related: [
-    { href: "/results/rune-gibril/first-reel", label: "Rune Gibril’s first Reel", copy: "Explore the dated organic reach and follower results from a literary account. Future results will vary." },
     { href: "/resources/instagram-manager-vs-agency", label: "Editor or Reels agency?", copy: "Choose support based on the work your team already owns." },
     { href: "/instagram-content-creation-services", label: "Instagram Content Creation", copy: "See how Reels work alongside scripts, carousels, captions, and creative direction." },
     { href: "/instagram-management-services", label: "Instagram Management", copy: "Connect Reels to profile work, publishing, reporting, and ongoing improvement." },
