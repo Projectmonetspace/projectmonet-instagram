@@ -4,6 +4,7 @@ import test from "node:test";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const slugs = [
+  "instagram-audit-example",
   "b2b-saas-instagram-content-strategy",
   "instagram-manager-vs-agency",
   "how-to-choose-an-instagram-agency",
@@ -115,4 +116,19 @@ test("resource copy preserves plain-language strategic distinctions", () => {
     "Reach → Profile visit → Profile understanding → Trust or follow → Relevant CTA → DM, lead, or business action",
   ]) assert.match(data, new RegExp(phrase));
   assert.doesNotMatch(data, /TOFU|MOFU|BOFU|unlock your potential|omnichannel ecosystem/i);
+});
+
+test("the worked audit example links to the unchanged audit landing route", () => {
+  const data = read("app/lib/resources.ts");
+  const article = data.split('slug: "instagram-audit-example",')[1].split('slug: "b2b-saas-instagram-content-strategy",')[0];
+  assert.match(article, /auditLandingCta: true/);
+  assert.match(article, /publishedAt: "2026-12-05"/);
+  assert.match(article, /business is anonymized/);
+  assert.match(article, /not results after implementation/);
+  assert.doesNotMatch(article, /Decima|@|drive\.google\.com|notion\.com/i);
+  const route = read("app/resources/[slug]/page.tsx");
+  assert.match(route, /href: "\/instagram-audit", label: "Request a free Instagram audit"/);
+  assert.match(route, /showPrimary=\{!auditLink\}/);
+  assert.match(route, /<PageCta [^>]+link=\{auditLink\}/);
+  assert.match(read("app/lib/routes.ts"), /path: "\/instagram-audit",\s+lastModified: "2026-11-17"/);
 });

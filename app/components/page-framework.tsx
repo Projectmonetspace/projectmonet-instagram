@@ -45,14 +45,16 @@ export function PageHero({ eyebrow, title, intro, path, currentLabel, primaryKin
   );
 }
 
-export function PageCta({ title = "Start with the account you have.", copy = "We will show you what is helping, what is weak, and what we would fix first." }: { title?: string; copy?: string }) {
+export function PageCta({ title = "Start with the account you have.", copy = "We will show you what is helping, what is weak, and what we would fix first.", link }: { title?: string; copy?: string; link?: { href: string; label: string } }) {
   return (
     <section className="page-cta orange-section">
       <div className="page-shell">
         <p className="eyebrow">Free Instagram Audit</p>
         <h2>{title}</h2>
-        <p>{copy}</p>
-        <LeadFormTrigger kind="audit" location="page_final_cta" className="button button-ink">Get a Free Instagram Audit</LeadFormTrigger>
+        {copy && <p>{copy}</p>}
+        {link
+          ? <Link href={link.href} className="button button-ink">{link.label}</Link>
+          : <LeadFormTrigger kind="audit" location="page_final_cta" className="button button-ink">Get a Free Instagram Audit</LeadFormTrigger>}
       </div>
     </section>
   );

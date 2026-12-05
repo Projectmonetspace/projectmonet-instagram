@@ -14,6 +14,7 @@ export type ResourceArticle = {
   eyebrow: string;
   intro: string;
   readTime: string;
+  auditLandingCta?: boolean;
   publishedAt?: string;
   modifiedAt?: string;
   sections: ResourceSection[];
@@ -21,6 +22,37 @@ export type ResourceArticle = {
 };
 
 export const resourceArticles: ResourceArticle[] = [
+  {
+    slug: "instagram-audit-example",
+    seoTitle: "Instagram Audit Example: What We Found | Project Monet",
+    title: "Instagram Audit Example: What We Found and What We’d Fix First",
+    description: "See a real, anonymized Instagram audit: what we found, three fixes we recommended, and what to measure beyond Reel views.",
+    eyebrow: "Worked Instagram Audit",
+    intro: "A service business wanted more enquiries from Instagram. It was already making original content, but two Reels accounted for almost half the public plays we reviewed. The profile also offered two competing next steps, and several Reels took too long to show why the topic mattered to a potential buyer.",
+    readTime: "2 min read",
+    auditLandingCta: true,
+    publishedAt: "2026-12-05",
+    sections: [
+      {
+        heading: "Give interested visitors one next step",
+        paragraphs: ["Make the service clear in the bio, pin an example of the work, and point visitors to one enquiry route."],
+      },
+      {
+        heading: "Get to the useful part sooner",
+        paragraphs: ["Open with the buyer’s problem or show a concrete example. Explain the background once the viewer has a reason to stay."],
+      },
+      {
+        heading: "Measure reach and enquiries separately",
+        paragraphs: ["Use non-follower reach to see whether the Reels are finding new people. Track link taps, relevant DMs, and booked calls to see what happens next."],
+      },
+      {
+        heading: "What we could verify",
+        paragraphs: ["A few posts attracted most of the attention. Public play counts couldn’t tell us where viewers stopped watching or whether anyone booked. Those questions need Instagram Insights and enquiry records."],
+        callout: "Adapted from a real Project Monet audit. The business is anonymized, and this example shows recommendations, not results after implementation.",
+      },
+    ],
+    related: [],
+  },
 
   {
     slug: "b2b-saas-instagram-content-strategy",

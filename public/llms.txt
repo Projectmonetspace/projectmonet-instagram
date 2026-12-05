@@ -28,6 +28,7 @@
 Project Monet can manage a B2B SaaS company Instagram account, its founder account, or both. AI SaaS is a priority subset; an authorized AI avatar is one possible production format, not a requirement.
 
 ## Resources
+- [Instagram audit example](https://www.projectmonet.com/resources/instagram-audit-example): An anonymized audit with observations, three recommendations and measurement limits.
 
 - [Resource hub](https://www.projectmonet.com/resources)
 - [Instagram marketing cost](https://www.projectmonet.com/resources/instagram-marketing-cost)
