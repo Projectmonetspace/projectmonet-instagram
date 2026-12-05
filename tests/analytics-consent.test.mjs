@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { isArgumentsObject } from "node:util/types";
-import { createGoogleTag, safeAnalyticsEvent } from "../app/lib/analytics.ts";
+import { createGoogleTag, pageHeroAnalyticsLocation, safeAnalyticsEvent } from "../app/lib/analytics.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -47,6 +47,19 @@ test("analytics event gate rejects arbitrary fields and unapproved values", () =
   assert.deepEqual(safeAnalyticsEvent({ name: "click_to_email", location: "footer", instagram: "@private" }), { name: "click_to_email", parameters: { location: "footer" } });
   assert.deepEqual(safeAnalyticsEvent({ name: "click_to_email", location: "person@example.com" }), { name: "click_to_email", parameters: {} });
   assert.equal(safeAnalyticsEvent({ name: "personal_information", email: "person@example.com" }), null);
+});
+
+test("page hero placements survive the analytics gate without accepting arbitrary URL data", () => {
+  for (const [path, expected] of [
+    ["/instagram-reels-agency", "page_hero_instagram_reels_agency"],
+    ["/resources/instagram-marketing-cost", "page_hero_resources_instagram_marketing_cost"],
+    ["/instagram-audit?email=someone@example.com", "page_hero"],
+    [`/${"a".repeat(80)}`, "page_hero"],
+  ]) {
+    const event = safeAnalyticsEvent({ name: "audit_request_click", location: pageHeroAnalyticsLocation(path) });
+    assert.deepEqual(event.parameters, { location: expected });
+  }
+  assert.match(read("app/components/page-framework.tsx"), /location=\{pageHeroAnalyticsLocation\(path\)\}/);
 });
 
 test("withdrawal reloads without GA and page views omit query strings", () => {

@@ -108,6 +108,10 @@ a.creator-card:hover { background: rgba(255,255,255,.08); transform: translateY(
 .creator-card svg { position: absolute; top: 24px; right: 24px; width: 20px; }
 .aggregate-card { background: var(--orange); color: var(--ink); border-color: var(--orange); }
 .aggregate-card > span, .aggregate-card p { color: rgba(11,11,11,.84); }
+.creator-reel-controls { display: flex; justify-content: flex-end; margin-block: 32px 12px; }
+.creator-motion-control { font-size: 12px; }
+.creator-motion-control:not([open]) .creator-motion-resume, .creator-motion-control[open] .creator-motion-pause { display: none; }
+.creator-reel-rail .reel-viewport { margin-top: 0; }
 .reel-viewport { width: 100%; margin-top: 56px; overflow: hidden; touch-action: pan-y; }
 .reel-track { width: max-content; display: flex; gap: 18px; padding-inline: 18px; animation: rail-move 96s linear infinite; will-change: transform; }
 .reel-card { position: relative; width: clamp(210px, 18vw, 304px); aspect-ratio: 9 / 16; flex: 0 0 auto; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 26px; background: #111; color: #fff; isolation: isolate; touch-action: pan-y; }
@@ -120,7 +124,7 @@ a.creator-card:hover { background: rgba(255,255,255,.08); transform: translateY(
 .reel-card-copy { position: absolute; z-index: 2; right: 20px; bottom: 21px; left: 20px; display: grid; gap: 6px; }
 .reel-card-copy strong { font-size: 19px; font-weight: 550; letter-spacing: -.025em; }
 .reel-card-copy > span { color: rgba(255,255,255,.7); font-size: 11px; line-height: 1.35; }
-.reel-track:has(.reel-card:focus-visible) { animation-play-state: paused; }
+.creator-reel-rail:has(.creator-motion-control[open]) .reel-track, .reel-track:has(.reel-card:focus-visible) { animation-play-state: paused; }
 .proof-disclosure { margin-top: 28px; color: rgba(255,255,255,.48); font-size: 11px; }
 
 .problem-section, .method-section, .services-section, .measurement-section, .audience-section, .offers-section, .why-section, .audit-section, .faq-section { padding: 130px 0; }
@@ -618,7 +622,11 @@ a.creator-card:hover { background: rgba(255,255,255,.08); transform: translateY(
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .hero-video { display: none; }
   .hero { background: linear-gradient(135deg, #15100f, #080808 70%); }
-  .reel-track { animation: none; transform: none; }
+  .creator-reel-controls { display: none; }
+  .creator-reel-rail .reel-viewport { margin-top: 32px; overflow-x: auto; touch-action: auto; }
+  .creator-reel-rail .reel-card { touch-action: auto; }
+  .reel-track { animation: none; transform: none; will-change: auto; }
+  .reel-track > [aria-hidden="true"] { display: none; }
 }
 
 
@@ -671,8 +679,8 @@ a.creator-card:hover { background: rgba(255,255,255,.08); transform: translateY(
 .client-results-section { padding: 0 0 90px; }
 .client-reel-controls { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--mist); }
 .client-reel-controls h2 { margin: 0; color: var(--paper); font-size: 13px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; }
-.client-motion-control summary { min-height: 44px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 100px; background: transparent; color: var(--paper); cursor: pointer; list-style: none; }
-.client-motion-control summary::-webkit-details-marker { display: none; }
+.creator-motion-control summary, .client-motion-control summary { min-height: 44px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 100px; background: transparent; color: var(--paper); cursor: pointer; list-style: none; }
+.creator-motion-control summary::-webkit-details-marker, .client-motion-control summary::-webkit-details-marker { display: none; }
 .client-motion-control:not([open]) .client-motion-resume, .client-motion-control[open] .client-motion-pause { display: none; }
 .client-reel-viewport { margin-top: 18px; }
 .client-reel-track { display: flex; width: max-content; animation: client-rail-move 80s linear infinite; will-change: transform; }

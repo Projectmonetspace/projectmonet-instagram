@@ -19,6 +19,12 @@ export function createGoogleTag(dataLayer: unknown[]): (...args: unknown[]) => v
   };
 }
 
+// Only call with the static pathname supplied by the page, not browser URLs.
+export function pageHeroAnalyticsLocation(path: string): string {
+  const location = `page_hero_${path.slice(1).replace(/[-/]/g, "_")}`;
+  return /^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(path) && location.length <= 60 ? location : "page_hero";
+}
+
 // Event fields are deliberately closed: form values and arbitrary URL data must not
 // reach GA4 even if a future caller passes them to trackEvent.
 export function safeAnalyticsEvent(detail: unknown) {
