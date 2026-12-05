@@ -7,7 +7,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const pages = [
   ["instagram-management-services", "Instagram Management Services | Project Monet", "Instagram management built around growth, trust, and business action."],
   ["instagram-content-creation-services", "Instagram Content Creation Services | Project Monet", "Instagram content with a reason to exist."],
-  ["instagram-reels-agency", "Instagram Reels Agency | Project Monet", "Reels built to earn the next action, not only the view."],
+  ["instagram-reels-agency", "Instagram Reels Production Agency | Project Monet", "Instagram Reels production for businesses"],
   ["instagram-seo-services", "Instagram SEO Services | Project Monet", "Help the right people find and understand your Instagram."],
 ];
 

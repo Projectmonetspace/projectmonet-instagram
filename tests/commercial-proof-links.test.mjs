@@ -33,3 +33,10 @@ test("sitemap reflects the published policy revisions and audit flow update", ()
       routes.includes(`path: "${path}",\n    lastModified: "${date}"`), path);
   }
 });
+
+test("Reels production proof sits beside the primary audit action", () => {
+  const reels = read("app/instagram-reels-agency/page.tsx");
+  const service = read("app/components/service-page.tsx");
+  assert.ok(reels.includes('heroProof: { href: "/results/rune-gibril/first-reel", label: "Rune Gibril case study: 334,944 organic views in 24 hours" }'));
+  assert.match(service, /<PageHero[^>]+>[\s\S]*?href=\{data\.heroProof\.href\}[\s\S]*?<\/PageHero>/);
+});

@@ -1,5 +1,6 @@
 import { serializeJsonLd } from "@/app/lib/json-ld";
 import { Check, Minus } from "lucide-react";
+import Link from "next/link";
 import { BreadcrumbSchema, PageCta, PageHero, RelatedLinks, SiteFooter } from "./page-framework";
 import { absoluteUrl } from "@/app/lib/site";
 
@@ -8,6 +9,7 @@ export type ServicePageData = {
   eyebrow: string;
   h1: string;
   intro: string;
+  heroProof?: { href: string; label: string };
   answerTitle: string;
   problemTitle: string;
   featureTitle: string;
@@ -43,7 +45,9 @@ export default function ServicePage({ data }: { data: ServicePageData }) {
   return (
     <>
       <main>
-        <PageHero eyebrow={data.eyebrow} title={data.h1} intro={data.intro} path={data.path} currentLabel={data.eyebrow} />
+        <PageHero eyebrow={data.eyebrow} title={data.h1} intro={data.intro} path={data.path} currentLabel={data.eyebrow}>
+          {data.heroProof && <Link href={data.heroProof.href} className="service-hero-proof">{data.heroProof.label}</Link>}
+        </PageHero>
 
         <section className="editorial-section warm-section">
           <div className="page-shell editorial-split">

@@ -19,7 +19,7 @@ export const indexableRoutes = [
   },
   {
     path: "/instagram-reels-agency",
-    lastModified: "2026-12-03",
+    lastModified: "2026-12-05",
     changeFrequency: "monthly" as const,
     priority: 0.85,
   },

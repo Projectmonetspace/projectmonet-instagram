@@ -11,6 +11,14 @@ export type AnalyticsEvent =
 export const GA_MEASUREMENT_ID = "G-GFLR7G4SSS";
 export const ANALYTICS_CONSENT_STORAGE_KEY = "project-monet-analytics-consent:v1";
 
+// The Google tag consumes Arguments objects as commands, not rest-argument arrays.
+export function createGoogleTag(dataLayer: unknown[]): (...args: unknown[]) => void {
+  return function gtag() {
+    // eslint-disable-next-line prefer-rest-params -- Google checks for an actual Arguments object.
+    dataLayer.push(arguments);
+  };
+}
+
 // Event fields are deliberately closed: form values and arbitrary URL data must not
 // reach GA4 even if a future caller passes them to trackEvent.
 export function safeAnalyticsEvent(detail: unknown) {
